@@ -4,81 +4,107 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
-
 <?import java.net.URL?>
-<VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #363333;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="levi.calcolatrice.controller.MainController">
-    <padding>
-        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
-    </padding>
+
+<VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: #363333;"
+      xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="levi.calcolatrice.controller.MainController">
+
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+
    <stylesheets>
       <URL value="@../css/style.css"/>
    </stylesheets>
+
    <children>
-      <Label fx:id="operazione" alignment="CENTER_RIGHT" prefWidth="200.0" style="-fx-border-color: black; -fx-background-color: #c2c2c2;" textFill="#909090">
+
+      <Label fx:id="operazione" alignment="CENTER_RIGHT" prefWidth="200.0"
+             style="-fx-border-color: black; -fx-background-color: #c2c2c2;" textFill="#909090">
          <font>
             <Font name="System Bold" size="36.0" />
          </font>
       </Label>
-      <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="5.0">
+
+      <HBox alignment="CENTER" spacing="5.0">
          <children>
-            <Button fx:id="pow" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #adacac;" text="^" />
-            <Button fx:id="back" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#indietro" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #adacac;" text="&lt;-" />
-            <Button fx:id="clearBtn" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#cancella" prefHeight="50.0" prefWidth="100.0" style="-fx-background-color: #adacac;" text="Cancella" />
+            <Button fx:id="pow" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #adacac;" text="^" />
+            <Button fx:id="back" onAction="#indietro" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #adacac;" text="<-" />
+            <Button fx:id="clearBtn" onAction="#cancella" prefHeight="50.0" prefWidth="100.0"
+                    style="-fx-background-color: #adacac;" text="Cancella" />
          </children>
       </HBox>
-      <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0" spacing="5.0">
-         <Button fx:id="openBrBtn" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="100.0" style="-fx-background-color: #adacac;" text="(" />
-         <Button fx:id="closedBrBtn" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="100.0" style="-fx-background-color: #adacac;" text=")" />
+
+      <HBox alignment="CENTER" spacing="5.0">
+         <Button fx:id="openBrBtn" prefHeight="50.0" prefWidth="100.0"
+                 style="-fx-background-color: #adacac;" text="(" />
+         <Button fx:id="closedBrBtn" prefHeight="50.0" prefWidth="100.0"
+                 style="-fx-background-color: #adacac;" text=")" />
       </HBox>
-      <HBox alignment="CENTER" layoutX="30.0" layoutY="30.0" prefHeight="50.0" prefWidth="200.0">
+
+      <HBox alignment="CENTER">
          <children>
-            <Button fx:id="b7" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #999999;" text="7" textAlignment="CENTER" />
-            <Button fx:id="b8" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #999999;" text="8" />
-            <Button fx:id="b9" layoutX="60.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #999999;" text="9" />
-            <Button fx:id="molt" layoutX="110.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: orange;" text="x">
-               <font>
-                  <Font size="16.0" />
-               </font></Button>
-         </children>
-      </HBox>
-      <HBox alignment="CENTER" layoutX="30.0" layoutY="100.0" prefHeight="50.0" prefWidth="200.0">
-         <children>
-            <Button fx:id="b4" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #999999;" text="4" />
-            <Button fx:id="b5" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #999999;" text="5" />
-            <Button fx:id="b6" layoutX="60.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #999999;" text="6" />
-            <Button fx:id="sott" layoutX="110.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: orange;" text="-">
-               <font>
-                  <Font size="20.0" />
-               </font>
+            <Button fx:id="b7" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #999999;" text="7" />
+            <Button fx:id="b8" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #999999;" text="8" />
+            <Button fx:id="b9" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #999999;" text="9" />
+            <Button fx:id="molt" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: orange;" text="x">
+               <font><Font size="16.0" /></font>
             </Button>
          </children>
       </HBox>
-      <HBox alignment="CENTER" layoutX="30.0" layoutY="170.0" prefHeight="50.0" prefWidth="200.0">
+
+      <HBox alignment="CENTER">
          <children>
-            <Button fx:id="b1" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #999999;" text="1" />
-            <Button fx:id="b2" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #999999;" text="2" />
-            <Button fx:id="b3" layoutX="60.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: #999999;" text="3" />
-            <Button fx:id="addiz" layoutX="110.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: orange;" text="+">
-               <font>
-                  <Font size="20.0" />
-               </font>
+            <Button fx:id="b4" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #999999;" text="4" />
+            <Button fx:id="b5" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #999999;" text="5" />
+            <Button fx:id="b6" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #999999;" text="6" />
+            <Button fx:id="sott" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: orange;" text="-">
+               <font><Font size="20.0" /></font>
             </Button>
          </children>
       </HBox>
-      <HBox alignment="CENTER" prefHeight="50.0" prefWidth="200.0">
+
+      <HBox alignment="CENTER">
          <children>
-            <Button fx:id="b0" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#modifica" prefHeight="50.0" prefWidth="100.0" style="-fx-background-color: #999999;" text="0" />
-            <Button fx:id="eq" layoutX="110.0" layoutY="10.0" mnemonicParsing="false" onAction="#risolvi" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: orange;" text="=">
-               <font>
-                  <Font size="20.0" />
-               </font>
-            </Button>
-            <Button fx:id="div" layoutX="60.0" layoutY="10.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="50.0" style="-fx-background-color: orange;" text=":">
-               <font>
-                  <Font size="14.0" />
-               </font>
+            <Button fx:id="b1" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #999999;" text="1" />
+            <Button fx:id="b2" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #999999;" text="2" />
+            <Button fx:id="b3" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: #999999;" text="3" />
+            <Button fx:id="addiz" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: orange;" text="+">
+               <font><Font size="20.0" /></font>
             </Button>
          </children>
       </HBox>
+
+      <HBox alignment="CENTER">
+         <children>
+            <Button fx:id="b0" prefHeight="50.0" prefWidth="100.0"
+                    style="-fx-background-color: #999999;" text="0" />
+            <Button fx:id="eq" onAction="#risolvi" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: orange;" text="=">
+               <font><Font size="20.0" /></font>
+            </Button>
+            <Button fx:id="div" prefHeight="50.0" prefWidth="50.0"
+                    style="-fx-background-color: orange;" text=":">
+               <font><Font size="14.0" /></font>
+            </Button>
+         </children>
+      </HBox>
+
    </children>
 </VBox>
