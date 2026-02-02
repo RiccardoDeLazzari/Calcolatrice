@@ -69,6 +69,7 @@ public class MainController {
         cancellaTuttoButton.setOnAction(actionEvent -> cancellaTutto());
         cancellaTuttoButtonC.setOnAction(actionEvent -> cancellaTutto());
         cancellaUltimoButton.setOnAction(actionEvent -> cancellaUltimo());
+        ugualeButton.setOnAction(actionEvent -> calcola());
 
         // TASTIERA
         vBoxGeneral.setOnKeyPressed(this::handleKeyPress);
